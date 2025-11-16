@@ -1,0 +1,277 @@
+/* public/style.css */
+
+:root {
+    --primary-color: #005f73;
+    --secondary-color: #0a9396;
+    --accent-color: #ee9b00;
+    --light-gray: #f8f9fa;
+    --dark-text: #001219;
+    --light-text: #ffffff;
+    --border-color: #dee2e6;
+    --danger-color: #ae2012;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #e9ecef;
+    color: var(--dark-text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- User Selection Screen --- */
+#user-selection-screen {
+    text-align: center;
+}
+
+.selection-box {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 400px;
+}
+
+.selection-box h1 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button.secondary {
+    background-color: #6c757d;
+}
+
+button.danger {
+    background-color: var(--danger-color);
+}
+
+button.icon-btn {
+    width: auto;
+    padding: 5px 10px;
+    margin-left: 5px;
+    font-size: 14px;
+}
+
+
+/* --- Dashboard Panels --- */
+.dashboard-panel {
+    display: none; /* Hidden by default */
+    width: 95%;
+    max-width: 1400px;
+    height: 90vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-direction: column;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 20px 30px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.content {
+    display: flex;
+    flex: 1;
+    padding: 25px;
+    gap: 25px;
+    overflow-y: auto;
+}
+
+.column {
+    flex: 1;
+    min-width: 300px;
+}
+
+.column.large {
+    flex: 1.5;
+}
+
+.content.centered {
+    flex-direction: column;
+    align-items: center;
+}
+
+.active-screen {
+    display: block;
+}
+
+.dashboard-panel.active-screen {
+    display: flex;
+}
+
+/* --- CRUD Specific Elements --- */
+.item-list {
+    margin-top: 20px;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.table-container {
+    height: calc(100% - 40px);
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--light-gray);
+    position: sticky;
+    top: 0;
+}
+
+/* --- NEW STYLES FOR EXPANDED DASHBOARDS --- */
+
+/* Input and Form enhancements */
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+/* Calculator specific styles */
+.calculator {
+    background: var(--light-gray);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+#calculator-result {
+    margin-top: 15px;
+    font-size: 1.2em;
+    font-weight: 500;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+/* Item list for story finder */
+.item-list .list-item span {
+    display: block;
+    font-weight: bold;
+}
+
+.item-list .list-item small {
+    color: #6c757d;
+}
+
+/* Textarea for embed snippet */
+textarea {
+    width: 100%;
+    height: 80px;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-family: monospace;
+    font-size: 0.9em;
+    resize: vertical;
+}
+
+/* Action list for public dashboard */
+.action-list {
+    list-style-type: '✅';
+    padding-left: 20px;
+}
+
+.action-list li {
+    padding-left: 10px;
+    margin-bottom: 10px;
+}
+
+/* KPI Cards for Public Dashboard */
+.kpi-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.kpi-card {
+    background: var(--light-gray);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    width: 250px;
+}
+.kpi-value {
+    display: block;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 5px 0;
+}
+.kpi-trend {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+.kpi-trend.up {
+    color: var(--danger-color);
+}
+.chart-container-public {
+    width: 100%;
+    max-width: 800px;
+}
+
+.chart-container {
+    position: relative;
+    height: 40vh;
+    width: 100%;
+}

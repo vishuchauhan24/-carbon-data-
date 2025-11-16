@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Emission Analytics Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+<body>
+    
+    <div id="user-selection-screen" class="active-screen">
+        <div class="selection-box">
+            <h1>Carbon Analytics Platform 🛰️</h1>
+            <p>Please select your role to continue.</p>
+            <select id="user-role-selector">
+                <option value="">-- Select a User Role --</option>
+                <option value="policymaker">Policymaker</option>
+                <option value="researcher">Researcher</option>
+                <option value="corporate">Corporate Officer</option>
+                <option value="journalist">Data Journalist</option>
+                <option value="public">General Public</option>
+            </select>
+            <button id="proceed-btn">Proceed</button>
+        </div>
+    </div>
+
+    <div id="policymaker-dashboard" class="dashboard-panel">
+        <header><h2>Policymaker Dashboard 🏛️</h2></header>
+        <div class="content">
+            <div class="column">
+                <h3>1. Policy Goal Tracker (CRUD)</h3>
+                <form id="policy-form"><input type="text" id="policy-text" placeholder="e.g., Reduce transport emissions by 15%" required><button type="submit">➕ Add Goal</button></form>
+                <div id="policy-list" class="item-list"></div>
+                <h3>2. Country Comparison Tool (READ)</h3>
+                <p>Select countries to compare emission trends.</p>
+                <form id="country-comparison-form">
+                    <input type="text" id="country-comparison-input" placeholder="e.g., USA,China,India">
+                    <button type="submit">Compare</button>
+                </form>
+            </div>
+            <div class="column large">
+                <h3>3. Sector Hotspot Analysis (READ)</h3>
+                <p>Top emitting sectors for the most recent year.</p>
+                <div class="chart-container"><canvas id="policymaker-sector-chart"></canvas></div>
+                <h3>4. Comparison Chart</h3>
+                <div class="chart-container"><canvas id="policymaker-comparison-chart"></canvas></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="researcher-dashboard" class="dashboard-panel">
+        <header>
+            <h2>Researcher Analytics Hub 👩‍🔬</h2>
+        </header>
+        <div class="content">
+            <div class="column">
+                <h3>1. Data Management (CREATE / UPDATE)</h3>
+                <form id="data-form">
+                    <input type="hidden" id="record-id">
+                    <label>Country:</label>
+                    <input type="text" id="data-country" required>
+                    <label>Year:</label>
+                    <input type="number" id="data-year" required>
+                    <label>Emissions (MTCO2e):</label>
+                    <input type="number" id="data-emissions" required step="any">
+                    <label>GDP ($B USD):</label>
+                    <input type="number" id="data-gdp" step="any">
+                    <button type="submit" id="data-submit-btn">➕ Add New Record</button>
+                    <button type="button" id="data-clear-btn" class="secondary">Clear Form</button>
+                </form>
+
+                <h3>2. Bulk & Export Operations</h3>
+                <form id="bulk-upload-form">
+                    <label for="csv-file-input">Select CSV file to upload:</label>
+                    <input type="file" id="csv-file-input" name="csvfile" accept=".csv" required>
+                    <button type="submit">📤 Upload CSV</button>
+                </form>
+                <button id="export-csv-btn">📄 Export as CSV (Simulated)</button>
+            </div>
+            <div class="column large">
+                <h3>3. Emission Data Records (READ / DELETE)</h3>
+                <div class="table-container">
+                    <table id="emissions-table">
+                        <thead>
+                            <tr>
+                                <th>Country</th>
+                                <th>Year</th>
+                                <th>Emissions</th>
+                                <th>GDP</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <h3>4. GDP vs Emissions (Analysis)</h3>
+                <div class="chart-container">
+                    <canvas id="researcher-gdp-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="corporate-dashboard" class="dashboard-panel">
+        <header><h2>Corporate Sustainability Dashboard 🏢</h2></header>
+        <div class="content">
+            <div class="column">
+                <h3>1. Manage Company Emissions (CRUD)</h3>
+                <form id="company-data-form">
+                    <label>Company Name:</label><input type="text" id="company-name" value="OurCorp" required>
+                    <label>Industry Sector:</label><input type="text" id="company-sector" value="Manufacturing" required>
+                    <label>Year:</label><input type="number" id="company-year" required>
+                    <label>Emissions (Tonnes CO2e):</label><input type="number" id="company-emissions" step="any" required>
+                    <button type="submit">➕ Add/Update Report</button>
+                </form>
+                 <h3>2. Industry Benchmark (READ)</h3>
+                <div id="benchmark-display"></div>
+            </div>
+            <div class="column large">
+                <h3>3. Historical Company Data (READ)</h3>
+                <div class="table-container"><table id="company-table"><thead><tr><th>Company</th><th>Sector</th><th>Year</th><th>Emissions</th></tr></thead><tbody></tbody></table></div>
+                <h3>4. Generate Report (Simulated)</h3>
+                <button id="generate-report-btn">🖨️ Generate PDF Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="journalist-dashboard" class="dashboard-panel">
+        <header><h2>Data Journalist Toolkit 📰</h2></header>
+        <div class="content">
+            <div class="column">
+                <h3>1. Story Finder (READ)</h3>
+                <p>AI-generated insights to discover data stories( FUTURE WORK ).</p>
+                <div id="story-finder-list" class="item-list"></div>
+                <h3>2. Key Talking Points (READ)</h3>
+                <ul id="talking-points-list">
+                    <li>Global emissions have risen by 2% in the last year.</li>
+                    <li>Renewable energy adoption is accelerating in Europe.</li>
+                </ul>
+            </div>
+            <div class="column large">
+                 <h3>3. Custom Visualization Builder (CREATE)</h3>
+                 <form id="viz-builder-form">
+                    <label>Select Country:</label>
+                    <select id="viz-country-select"></select>
+                    <button type="submit">Generate Visualization</button>
+                 </form>
+                 <div class="chart-container"><canvas id="journalist-chart"></canvas></div>
+                 <h3>4. Get Embeddable Snippet (CREATE)</h3>
+                 <textarea id="embed-snippet" readonly>Click "Generate Visualization" to get embed code.</textarea>
+            </div>
+        </div>
+    </div>
+
+    <div id="public-dashboard" class="dashboard-panel">
+        <header><h2>Public Information Portal 🧑‍🎓</h2></header>
+        <div class="content centered">
+            <div class="column">
+                <h3>1. Carbon Footprint Calculator (Interactive)</h3>
+                <form id="calculator-form" class="calculator">
+                    <label>Weekly car travel (km):</label><input type="number" id="calc-travel" value="50">
+                    <label>Monthly electricity use (kWh):</label><input type="number" id="calc-energy" value="200">
+                    <button type="submit">Calculate My Footprint</button>
+                </form>
+                <div id="calculator-result"></div>
+            </div>
+            <div class="column">
+                <h3>2. What Can I Do? (Educational)</h3>
+                <ul class="action-list">
+                    <li>Reduce, Reuse, Recycle.</li>
+                    <li>Use public transportation or cycle.</li>
+                    <li>Switch to energy-efficient appliances.</li>
+                </ul>
+                <h3>3. National Emissions View (READ)</h3>
+                 <div class="chart-container"><canvas id="public-chart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
